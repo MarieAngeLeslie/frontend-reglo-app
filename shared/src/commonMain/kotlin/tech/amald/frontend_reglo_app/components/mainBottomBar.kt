@@ -2,6 +2,7 @@ package tech.amald.frontend_reglo_app.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +35,12 @@ import frontend_reglo_app.shared.generated.resources.wallet
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-fun MainBottomBar() {
+fun MainBottomBar(
+    onBalanceClick: () -> Unit,
+    onDebtsClick: () -> Unit,
+    onTransactionClick: () -> Unit,
+    onProfileClick: () -> Unit,
+) {
     Box(
         modifier = Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.navigationBars)
@@ -47,7 +53,12 @@ fun MainBottomBar() {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.clickable{
+                    onBalanceClick()
+                }
+            ) {
                 Image(
                     modifier = Modifier.size(30.dp),
                     painter = painterResource(Res.drawable.wallet),
@@ -55,7 +66,12 @@ fun MainBottomBar() {
                 )
                 Text("Balance");
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.clickable{
+                    onDebtsClick()
+                }
+                ) {
                 Image(
                     modifier = Modifier.size(30.dp),
                     painter = painterResource(Res.drawable.debts_done),
@@ -64,7 +80,12 @@ fun MainBottomBar() {
                 Text("Debts");
             }
             Spacer(Modifier.width(60.dp).fillMaxSize())
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.clickable{
+                    onTransactionClick()
+                }
+                ) {
                 Image(
                     modifier = Modifier.size(30.dp),
                     painter = painterResource(Res.drawable.all_transactions),
@@ -72,7 +93,12 @@ fun MainBottomBar() {
                 )
                 Text("Transacs");
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.clickable{
+                    onProfileClick()
+                }
+            ) {
                 Image(
                     modifier = Modifier.size(30.dp),
                     painter = painterResource(Res.drawable.profil),
